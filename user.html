@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>ইউজার প্যানেল | অনলাইন সেবা</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+    <div class="user-layout">
+        <aside class="sidebar">
+            <div class="brand">অনলাইন সেবা</div>
+            <ul class="nav-menu">
+                <li onclick="showSection('home')" class="active"><i class="fas fa-home"></i> হোম</li>
+                <li onclick="showSection('history')"><i class="fas fa-history"></i> অর্ডার</li>
+                <li onclick="showSection('recharge')"><i class="fas fa-wallet"></i> রিচার্জ</li>
+                <li onclick="logout()"><i class="fas fa-sign-out-alt"></i> লগআউট</li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div><h4 id="u-name" style="margin:0;">User</h4><span class="balance-card">ব্যালেন্স: ৳ <span id="u-balance">0</span></span></div>
+                <div class="marquee-box"><marquee id="notice-text">স্বাগতম...</marquee></div>
+            </header>
+
+            <section id="sec-home">
+                <h3 style="margin-bottom:15px; color:#555;">সার্ভিস সমূহ</h3>
+                <div class="tools-container" id="tools-grid"></div>
+            </section>
+
+            <section id="sec-history" class="hidden">
+                <h3>অর্ডার হিস্ট্রি</h3>
+                <table><thead><tr><th>ID</th><th>Service</th><th>Price</th><th>Status</th><th>File</th></tr></thead><tbody id="history-table"></tbody></table>
+            </section>
+
+            <section id="sec-recharge" class="hidden">
+                <div class="modal-box" style="margin:0 auto; box-shadow:none; border:1px solid #ddd;">
+                    <h3 class="text-center" style="color:#d63384">রিচার্জ করুন</h3>
+                    <div style="background:#f9f9f9; padding:15px; margin:15px 0; border-radius:5px; text-align:center;">
+                        <p><strong>বিকাশ (পার্সোনাল):</strong> 01622448777</p>
+                        <small>(Send Money করুন)</small>
+                    </div>
+                    <label class="dyn-label">টাকার পরিমাণ</label><input type="number" id="rech-amount" class="dyn-input">
+                    <label class="dyn-label">Transaction ID</label><input type="text" id="rech-trx" class="dyn-input">
+                    <button onclick="submitRecharge()" class="btn-pink mt-2">রিকুয়েস্ট পাঠান</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="chat-float" onclick="openChat()" style="position:fixed; bottom:20px; right:20px; background:#d63384; color:white; padding:15px; border-radius:50%; cursor:pointer;"><i class="fas fa-comments fa-lg"></i></div>
+    <div id="tool-modal" class="modal-overlay hidden">
+        <div class="modal-box">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="m-title" style="color:#d63384; border-bottom:1px solid #eee;">Tool</h3>
+            <p>ফি: ৳<span id="m-price">0</span></p>
+            <div id="m-inputs"></div>
+            <button onclick="placeOrder()" class="btn-pink mt-2">অর্ডার করুন</button>
+        </div>
+    </div>
+    <footer style="text-align:center; padding:10px; color:#d63384;">&copy; 2025 অনলাইন সেবা</footer>
+    <script type="module" src="user.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>এডমিন লগইন</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="auth-body admin-bg">
+    <div class="auth-card">
+        <h2 style="color:#222; text-align:center;">এডমিন প্যানেল</h2>
+        <form id="admin-form">
+            <div class="input-box"><input type="email" id="a-email" placeholder="Email" required></div>
+            <div class="input-box"><input type="password" id="a-pass" placeholder="Password" required></div>
+            <button type="submit" class="btn-pink" style="background:#333;">লগইন</button>
+        </form>
+    </div>
+    <script type="module">
+        import { auth, db } from './config.js';
+        import { signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        document.getElementById('admin-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const cred = await signInWithEmailAndPassword(auth, document.getElementById('a-email').value, document.getElementById('a-pass').value);
+                const d = await getDoc(doc(db, "users", cred.user.uid));
+                if(d.data().role === 'admin' || d.data().role === 'sub-admin') window.location.href = 'admin.html';
+                else { await signOut(auth); Swal.fire('Access Denied', 'Not Admin', 'warning'); }
+            } catch (e) { Swal.fire('Error', 'Login Failed', 'error'); }
+        });
+    </script>
+</body>
+</html>

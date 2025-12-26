@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <title>Master Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="admin-body">
+    <header class="admin-header">
+        <div style="font-size:20px; font-weight:bold;">Master Admin</div>
+        <button onclick="logout()" class="btn-danger btn-sm">Logout</button>
+    </header>
+
+    <div style="display:flex; height:calc(100vh - 50px);">
+        <aside class="sidebar admin-sidebar" style="position:relative; width:230px;">
+            <div class="user-panel" style="padding:15px; border-bottom:1px solid #444;">
+                <p style="color:white; font-weight:bold;">Administrator</p>
+                <small style="color:#00a65a;"><i class="fas fa-circle"></i> Online</small>
+            </div>
+            <ul class="nav-menu">
+                <li onclick="showAdminTab('dashboard')" class="active"><i class="fas fa-tachometer-alt"></i> ড্যাশবোর্ড</li>
+                <li onclick="showAdminTab('orders')"><i class="fas fa-shopping-cart"></i> অর্ডার</li>
+                <li onclick="showAdminTab('recharge')"><i class="fas fa-money-bill"></i> রিচার্জ</li>
+                <li onclick="showAdminTab('users')"><i class="fas fa-users"></i> ইউজার</li>
+                <li onclick="showAdminTab('settings')"><i class="fas fa-cogs"></i> সেটিংস</li>
+            </ul>
+        </aside>
+
+        <main class="main-content" style="margin:0; width:100%;">
+            <div id="tab-dashboard">
+                <h2 style="margin-bottom:20px;">Overview</h2>
+                <div class="card-grid">
+                    <div class="stat-card bg-blue"><h3><span id="st-orders">0</span></h3><p>Total Orders</p></div>
+                    <div class="stat-card bg-orange"><h3><span id="st-pending">0</span></h3><p>Pending</p></div>
+                    <div class="stat-card bg-green"><h3><span id="st-rev">0</span>৳</h3><p>Revenue</p></div>
+                    <div class="stat-card bg-red"><h3><span id="st-users">0</span></h3><p>Users</p></div>
+                </div>
+            </div>
+
+            <div id="tab-orders" class="hidden">
+                <h3>Orders</h3>
+                <table class="admin-table"><thead><tr><th>User</th><th>Tool</th><th>Data</th><th>Sts</th><th>Act</th></tr></thead><tbody id="admin-orders-table"></tbody></table>
+            </div>
+
+            <div id="tab-recharge" class="hidden">
+                <h3>Recharge Requests</h3>
+                <table class="admin-table"><thead><tr><th>User</th><th>Amt</th><th>Trx</th><th>Act</th></tr></thead><tbody id="admin-rech-table"></tbody></table>
+            </div>
+
+            <div id="tab-users" class="hidden">
+                <h3>Users</h3>
+                <table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Bal</th><th>Act</th></tr></thead><tbody id="admin-user-table"></tbody></table>
+            </div>
+
+            <div id="tab-settings" class="hidden">
+                <h3>Controls</h3>
+                <div style="background:white; padding:20px; margin-top:10px;">
+                    <label>Notice Bar:</label><textarea id="adm-notice" class="dyn-input" rows="2"></textarea>
+                    <button onclick="updateNotice()" class="btn-success btn-sm mt-2">Update</button>
+                    <hr class="mt-2">
+                    <label>Website Maintenance:</label>
+                    <button onclick="toggleMaintenance()" class="btn-danger btn-sm mt-2">Toggle On/Off</button>
+                    <hr class="mt-2">
+                    <label>Add Sub Admin (Email):</label><input id="sub-email" class="dyn-input">
+                    <button onclick="makeSubAdmin()" class="btn-danger btn-sm mt-2">Make Admin</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="admin.js"></script>
+</body>
+</html>
